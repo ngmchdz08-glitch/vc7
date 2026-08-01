@@ -110,7 +110,7 @@
     UIImagePickerController *picker = [[UIImagePickerController alloc] init];
     picker.delegate = self;
     picker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
-    picker.mediaTypes = @[(NSString *)kUTTypeImage];
+    picker.mediaTypes = @[@"public.image"];
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -118,7 +118,7 @@
     UIImagePickerController *picker = [[UIImagePickerController alloc] init];
     picker.delegate = self;
     picker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
-    picker.mediaTypes = @[(NSString *)kUTTypeMovie];
+    picker.mediaTypes = @[@"public.movie"];
     [self presentViewController:picker animated:YES completion:nil];
 }
 
@@ -129,7 +129,7 @@
     [[NSFileManager defaultManager] createDirectoryAtPath:mediaDir withIntermediateDirectories:YES attributes:nil error:nil];
     
     NSString *mediaType = info[UIImagePickerControllerMediaType];
-    if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
+    if ([mediaType isEqualToString:@"public.image"]) {
         UIImage *image = info[UIImagePickerControllerOriginalImage];
         if (image) {
             NSData *data = UIImageJPEGRepresentation(image, 1.0);
@@ -141,7 +141,7 @@
             self.bypassSwitch.on = YES;
             [self saveAndNotify];
         }
-    } else if ([mediaType isEqualToString:(NSString *)kUTTypeMovie]) {
+    } else if ([mediaType isEqualToString:@"public.movie"]) {
         NSURL *url = info[UIImagePickerControllerMediaURL];
         if (url) {
             NSString *destPath = [mediaDir stringByAppendingPathComponent:@"virtual_video.mp4"];
